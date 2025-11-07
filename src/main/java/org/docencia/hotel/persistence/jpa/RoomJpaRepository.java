@@ -45,4 +45,9 @@ public class RoomJpaRepository implements IRoomRepository {
         }
         return false;
     }
+
+    @Override
+    public Set<Room> findByHotelId(String hotelId) {
+        return new HashSet<>(repository.findByHotelId(hotelId));
+    }
 }

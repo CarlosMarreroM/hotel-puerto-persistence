@@ -119,6 +119,23 @@ public class Hotel {
         this.address = address;
     }
 
+    /**
+     * Obtiene las habitaciones asociadas al hotel.
+     * 
+     * @return las habitaciones del hotel
+     */
+    public Set<Room> getRooms() {
+        return rooms;
+    }
+
+    /**
+     * Establece las habitaciones asociadas al hotel.
+     * 
+     * @param rooms las habitaciones a asociar
+     */
+    public void setRooms(Set<Room> rooms) {
+        this.rooms = rooms;
+    }
 
     /**
      * Compara este hotel con otro objeto para determinar si son iguales.
