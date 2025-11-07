@@ -84,13 +84,4 @@ public class HotelTest {
         assertNotEquals(h1.hashCode(), h2.hashCode());
     }
 
-    @Test
-    void testToStringContieneDatos() {
-        Hotel hotel = new Hotel("H003", "Hotel del Lago", "Zona Turística 9");
-        String result = hotel.toString();
-
-        assertTrue(result.contains("H003"));
-        assertTrue(result.contains("Hotel del Lago"));
-        assertTrue(result.contains("Zona Turística 9"));
-    }
 }

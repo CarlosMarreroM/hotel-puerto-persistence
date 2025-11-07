@@ -13,33 +13,31 @@ import jakarta.persistence.Table;
 @Table(name = "room")
 public class Room {
     /**
-     * Identificador único del hotel.
+     * Identificador unico del hotel.
      */
     @Id
     @Column(name = "id")
     private String id;
 
-    @Column(name = "room_number")
+    @Column(name = "number")
     private String roomNumber;
 
-    @Column(name = "capacity")
-    private int capacity;
+    @Column(name = "type")
+    private String type;
 
-    @Column(name = "price")
+    @Column(name = "price_per_night")
     private double price;
 
     @ManyToOne
     @JoinColumn(name = "hotel_id", nullable = false)
     private Hotel hotel;
 
-    public Room() {
-    }
+    public Room() {}
 
-    public Room(String roomNumber, int capacity, double price, Hotel hotel) {
+    public Room(String roomNumber, String type, double price) {
         this.roomNumber = roomNumber;
-        this.capacity = capacity;
+        this.type = type;
         this.price = price;
-        this.hotel = hotel;
     }
 
     public String getId() {
@@ -58,14 +56,6 @@ public class Room {
         this.roomNumber = roomNumber;
     }
 
-    public int getCapacity() {
-        return capacity;
-    }
-
-    public void setCapacity(int capacity) {
-        this.capacity = capacity;
-    }
-
     public double getPrice() {
         return price;
     }
@@ -74,15 +64,21 @@ public class Room {
         this.price = price;
     }
 
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
     public Hotel getHotel() {
         return hotel;
     }
 
     public void setHotel(Hotel hotel) {
         this.hotel = hotel;
-    }
-
-    
+    }    
 
     @Override
     public boolean equals(Object o) {
@@ -99,12 +95,4 @@ public class Room {
     public int hashCode() {
         return Objects.hash(id);
     }
-
-    @Override
-    public String toString() {
-        return "Room [id=" + id + ", roomNumber=" + roomNumber + ", capacity=" + capacity + ", price=" + price
-                + ", hotel=" + hotel + "]";
-    }
-
-    
 }

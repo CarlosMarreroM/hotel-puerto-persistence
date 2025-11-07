@@ -10,8 +10,8 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 
-	<groupId>org.docencia</groupId>
-	<artifactId>hotel</artifactId>
+	<groupId>org.docencia.hotel</groupId>
+	<artifactId>hotel-puerto-persistence</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>hotel</name>
 	<description>Demo project for Spring Boot</description>

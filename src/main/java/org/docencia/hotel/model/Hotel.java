@@ -11,9 +11,9 @@ import jakarta.persistence.Table;
 import java.util.Set;
 
 /**
- * Representa un hotel dentro del sistema de gestión.
+ * Representa un hotel dentro del sistema de gestion.
  * 
- * Esta entidad mapea la información básica de un hotel, incluyendo su
+ * Esta entidad mapea la información basica de un hotel, incluyendo su
  * identificador, nombre y dirección. Se utiliza en la capa de persistencia
  * mediante JPA.
  */
@@ -119,23 +119,6 @@ public class Hotel {
         this.address = address;
     }
 
-    /**
-     * Obtiene las habitaciones asociadas al hotel.
-     * 
-     * @return conjunto de habitaciones del hotel
-     */
-    public Set<Room> getRoom() {
-        return rooms;
-    }
-
-    /**
-     * Establece las habitaciones asociadas al hotel.
-     * 
-     * @param rooms conjunto de habitaciones a asociar
-     */
-    public void setRoom(Set<Room> rooms) {
-        this.rooms = rooms;
-    }
 
     /**
      * Compara este hotel con otro objeto para determinar si son iguales.
@@ -169,29 +152,5 @@ public class Hotel {
     @Override
     public int hashCode() {
         return Objects.hash(id);
-    }
-
-    /**
-     * Devuelve una representación en texto del hotel.
-     * 
-     * Incluye el identificador, nombre y dirección en formato legible.
-     *
-     * @return una cadena con los valores del hotel
-     */
-    @Override
-    public String toString() {
-        return "Hotel{" +
-                "id='" + id + '\'' +
-                ", name='" + name + '\'' +
-                ", address='" + address + '\'' +
-                '}';
-    }
-
-    public Set<Room> getRooms() {
-        return rooms;
-    }
-
-    public void setRooms(Set<Room> rooms) {
-        this.rooms = rooms;
     }
 }

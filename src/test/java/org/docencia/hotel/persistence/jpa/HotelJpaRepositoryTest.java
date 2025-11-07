@@ -1,4 +1,4 @@
-package org.docencia.persistence.jpa;
+package org.docencia.hotel.persistence.jpa;
 
 import org.docencia.hotel.model.Hotel;
 import org.docencia.hotel.repository.IHotelRepository;
@@ -11,7 +11,7 @@ import jakarta.transaction.Transactional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest(classes = org.docencia.hotel.HotelApplication.class)
+@SpringBootTest
 @ActiveProfiles("test")
 class HotelJpaRepositoryTest {
 
