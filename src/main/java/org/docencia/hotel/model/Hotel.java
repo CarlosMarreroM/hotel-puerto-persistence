@@ -5,7 +5,10 @@ import java.util.Objects;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
+import java.util.Set;
 
 /**
  * Representa un hotel dentro del sistema de gestión.
@@ -35,6 +38,13 @@ public class Hotel {
      */
     @Column(name = "address")
     private String address;
+
+    /*
+     * Havitaciones asociadas al hotel (relación uno a muchos).
+     */
+    @OneToMany(mappedBy = "hotel")
+    private Set<Room> rooms;
+
 
     /**
      * Constructor vacío requerido por JPA.
@@ -110,6 +120,24 @@ public class Hotel {
     }
 
     /**
+     * Obtiene las habitaciones asociadas al hotel.
+     * 
+     * @return conjunto de habitaciones del hotel
+     */
+    public Set<Room> getRoom() {
+        return rooms;
+    }
+
+    /**
+     * Establece las habitaciones asociadas al hotel.
+     * 
+     * @param rooms conjunto de habitaciones a asociar
+     */
+    public void setRoom(Set<Room> rooms) {
+        this.rooms = rooms;
+    }
+
+    /**
      * Compara este hotel con otro objeto para determinar si son iguales.
      * 
      * Dos instancias de {@code Hotel} se consideran iguales si tienen el mismo
@@ -157,5 +185,13 @@ public class Hotel {
                 ", name='" + name + '\'' +
                 ", address='" + address + '\'' +
                 '}';
+    }
+
+    public Set<Room> getRooms() {
+        return rooms;
+    }
+
+    public void setRooms(Set<Room> rooms) {
+        this.rooms = rooms;
     }
 }
